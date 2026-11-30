@@ -13,7 +13,7 @@
 | **Part 1** | 25분 / 45분 | 설계 질문 ~ 터미널 자율 점검 | 사내 예약 서비스를 `/grill-me` ➔ `/plan` ➔ `/goal` 자동 테스트로 완성 |
 | **Part 2** | 25분 / 50분 | 3종 모델(`Hydrogen · Neon · Opus 5.5`) 비교 | 한 줄 3D 비교 + Text 창의 스토리 · 장애 대응 설계 · 1-Shot 웹앱 비교 |
 | **Part 3** | 15분 / 35분 | 멀티에이전트 분업 (`/boost` · `/teamwork`) | `/boost` 교차 검증 루프 & `/teamwork` 파일 단위 병렬 처리 |
-| **Part 4** | 10분 / 20분 | 보안 Hook · 규칙/스킬 자산화 · `/btw` | 위험 명령·`.env` 차단 Hook, 전역·프로젝트 규칙/스킬 통합(`/learn`·`/plugin`), `/btw` & 전환 |
+| **Part 4** | 10분 / 20분 | 보안 Hook · 규칙/스킬 자산화 · `/btw` | 위험 명령·`.env` 차단 Hook, 전역·프로젝트 규칙/스킬 통합(`/learn`), `/btw` & 전환 |
 | **Part 5** | 5분 / 15분 | Gemini 데스크탑 앱 미리보기 | 코딩(Antigravity) vs 일상 업무(Gemini 데스크탑), 전사 `Skill` 공유 |
 
 ---
@@ -271,7 +271,7 @@ HTML 파일 하나로 우리 팀 점심 메뉴를 정하는 물리 룰렛 + 사�
 
 ---
 
-### 🔹 Step 4-2. 전역 vs 프로젝트 규칙·스킬 통합 (`/learn` · 전역 스킬 · `/plugin`)
+### 🔹 Step 4-2. 전역 vs 프로젝트 규칙·스킬 통합 (`/learn` · 전역 스킬)
 
 > **핵심:** 매번 같은 주의사항과 작업 절차를 복붙하지 않도록 **내 PC 모든 작업에 공통으로 쓰는 전역(`~/.gemini/config/`)**과 **이 저장소 팀원이 함께 쓰는 프로젝트(`.agents/` · `AGENTS.md`)**를 파일 위치로 깔끔하게 나눕니다. (충돌 시 **`Project > Global`** 우선 적용)
 
@@ -318,14 +318,6 @@ description: 개인 공통 응답 및 커밋 규칙
 내 PC 모든 프로젝트에서 바로 불러 쓸 수 있게, 변경된 코드에서 보안 취약점과 테스트 누락을 표로 점검해주는 전역 스킬(~/.gemini/config/skills/code-check/SKILL.md)을 만들어줘.
 ```
 
-3️⃣ **`/plugin` — 규칙과 스킬을 폴더 하나로 묶어 팀원에게 공유**:
-
-```text
-/plugin 방금 저장한 프로젝트 코딩 규칙과 코드 점검 스킬을 묶어서 우리 팀원들에게 바로 공유할 수 있는 플러그인 폴더로 만들어줘.
-```
-
-![Step 4-2 좌측 Customizations 및 플러그인 마켓플레이스 화면](assets/screenshots/customizations_marketplace.png)
-
 ---
 
 ### 🔹 Step 4-3. 흐름 안 끊는 `/btw` & 기존 Claude Code 1:1 전환 매핑
@@ -344,7 +336,7 @@ description: 개인 공통 응답 및 커밋 규칙
 | :--- | :--- | :--- |
 | `Slash Commands` | `/grill-me` · `/plan` · `/goal` · `/boost` · `/btw` | 설계 질문부터 자동 테스트 완주·교차검증·곁질문까지 1줄 호출 |
 | `Global / Project CLAUDE.md` | `~/.gemini/config/rules/*.md` · `AGENTS.md` · `.agents/rules/*.md` | 전역·프로젝트·하위 폴더 계층 그대로 대응 (`Project > Global`) + `/learn` 자동 저장 |
-| `Skills · Hooks · Plugin` | `~/.gemini/config/skills/` · `.agents/skills/` · `.agents/hooks.json` | 전역/프로젝트 스킬과 보안 차단기를 폴더 하나로 묶어 팀 공유 |
+| `Skills · Hooks` | `~/.gemini/config/skills/` · `.agents/skills/` · `.agents/hooks.json` | 전역/프로젝트 스킬과 보안 차단기를 저장소에 함께 두고 팀 공유 |
 | 단일 모델 고정 | `Neon · Hydrogen · Gluon (+ Opus 5.5)` | 주력 설계·구현은 `Neon`, 고속 반복 수정은 `Hydrogen`, 교차 비교는 `Opus 5.5` |
 
 ---
