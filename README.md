@@ -14,7 +14,7 @@
 | **Part 2** | 25분 / 50분 | 3종 모델(`Hydrogen · Neon · Opus 5.5`) 비교 | 한 줄 3D 비교 + Text 창의 스토리 · 장애 대응 설계 · 1-Shot 웹앱 비교 |
 | **Part 3** | 15분 / 35분 | 멀티에이전트 분업 (`/boost` · `/teamwork`) | `/boost` 교차 검증 루프 & `/teamwork` 파일 단위 병렬 처리 |
 | **Part 4** | 10분 / 20분 | 보안 Hook · 규칙/스킬 자산화 · `/btw` | 위험 명령·`.env` 차단 Hook, 전역·프로젝트 규칙/스킬 통합(`/learn`), `/btw` & 전환 |
-| **Part 5** | 5분 / 15분 | Gemini 데스크탑 앱 미리보기 | 코딩(Antigravity) vs 일상 업무(Gemini 데스크탑), 전사 `Skill` 공유 |
+| **Part 5** | 5분 / 15분 | Gemini 데스크탑 앱 미리보기 | 코딩(Antigravity) vs 일상 업무(Gemini 데스크탑) · 동일 하네스 기반 |
 
 ---
 
@@ -366,17 +366,6 @@ description: 개인 공통 응답 및 커밋 규칙
 - **Microsoft 커넥터 긴밀 연동**: Outlook · Teams · OneDrive · SharePoint 등 사내 Microsoft 환경과 매끄럽게 연결됩니다.
 - **HWP(한글) 파일 네이티브 인식**: 국내 기업에서 많이 쓰는 `.hwp` 문서도 별도 변환 없이 깔끔하게 읽고 정리합니다.
 - **로컬 파일 ↔ 클라우드 Seamless 연동 (예정)**: 내 PC 로컬 폴더의 파일과 클라우드 문서 사이를 경계 없이 넘나들며 자연스럽게 이어서 작업할 수 있게 될 예정입니다.
-
----
-
-### 🔹 Step 5-2. 같은 `SKILL.md` 표준으로 개발팀과 현업 연결
-
-1️⃣ **코딩 몰라도 30초 만에 만드는 업무용 `Skill`**:
-- `Skills ➔ + Create skill`에서 **`① 이름` · `② 설명` · `③ 안내`** 3칸만 적으면 바로 `/my-skill` 단축키로 불러 쓸 수 있습니다.
-![Step 5-2 화면에서 텍스트로 바로 등록하는 업무용 Skill](assets/screenshots/ge_skill_create_text.png)
-
-2️⃣ **개발팀이 만든 스킬·보안 기준을 전사가 그대로 활용**:
-- 개발팀이 Antigravity에서 만든 `SKILL.md` 파일과 사내 MCP · 게이트웨이 보안 정책이 **Gemini 데스크탑과 웹에서도 똑같은 규격으로 동작**해, 개발 조직의 결과물을 전사 업무 자동화로 바로 넓힐 수 있습니다.
 
 ---
 
