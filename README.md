@@ -12,8 +12,8 @@
 | **Part 0** | 10분 / 15분 | 환경 세팅 · 기업 계정 로그인 | 빈 폴더 `git init` 후 기업 계정 로그인(앱·CLI·VS Code) 및 모델 확인 |
 | **Part 1** | 25분 / 45분 | 설계 질문 ~ 터미널 자율 점검 | 사내 예약 서비스를 `/grill-me` ➔ `/plan` ➔ `/goal` 자동 테스트로 완성 |
 | **Part 2** | 25분 / 50분 | 3종 모델(`Hydrogen · Neon · Opus 5.5`) 비교 | 한 줄 3D 비교 + Text 창의 스토리 · 장애 대응 설계 · 1-Shot 웹앱 비교 |
-| **Part 3** | 15분 / 35분 | 멀티에이전트 · Global/Project 규칙 | `/boost`, `/teamwork`, 전역(`~/.gemini`) vs 프로젝트(`.md`) 규칙·플러그인 |
-| **Part 4** | 10분 / 20분 | 보안 Hook · `/btw` · `/learn` · 전역 스킬 | 위험 명령·`.env` 차단 Hook, `/btw` 곁질문, `/learn` 규칙 저장, 전역 스킬(`SKILL.md`) 저장 |
+| **Part 3** | 15분 / 35분 | 멀티에이전트 분업 (`/boost` · `/teamwork`) | `/boost` 교차 검증 루프 & `/teamwork` 파일 단위 병렬 처리 |
+| **Part 4** | 10분 / 20분 | 보안 Hook · 규칙/스킬 자산화 · `/btw` | 위험 명령·`.env` 차단 Hook, 전역·프로젝트 규칙/스킬 통합(`/learn`·`/plugin`), `/btw` & 전환 |
 | **Part 5** | 5분 / 15분 | Gemini 데스크탑 앱 미리보기 | 코딩(Antigravity) vs 일상 업무(Gemini 데스크탑), 전사 `Skill` 공유 |
 
 1️⃣ **실습 시작 전 터미널에서 빈 작업 폴더 하나만 만들고 Antigravity로 엽니다**:
@@ -201,7 +201,7 @@ HTML 파일 하나로 우리 팀 점심 메뉴를 정하는 물리 룰렛 + 사�
 
 ---
 
-# 🤝 Part 3. 멀티에이전트 분업 · 팀 자산화 & 전환
+# 🤝 Part 3. 멀티에이전트 분업 (`/boost` · `/teamwork`)
 
 ### 🔹 Step 3-1. `/boost` 깐깐한 교차 검증 (구현 ↔ 백지 검증 루프)
 
@@ -233,67 +233,7 @@ HTML 파일 하나로 우리 팀 점심 메뉴를 정하는 물리 룰렛 + 사�
 
 ---
 
-### 🔹 Step 3-3. Global vs Project 규칙(`.md`) 구분 & `/learn` · `/plugin` 팀 자산화
-
-> **핵심:** 매번 프롬프트에 똑같은 주의사항을 복붙하지 않도록, **내 PC 모든 작업에 공통으로 쓸 개인·기본 규칙(`Global`)**과 **이 저장소·하위 폴더에만 적용할 팀 규칙(`Project`)**을 `.md` 파일 위치로 깔끔하게 나눕니다. (충돌 시 **`Project > Global`** 우선 적용)
-
-| 구분 | 파일 경로 (`.md`) | 적용 범위 · 공유 방식 | 현업에서 주로 적는 내용 |
-| :--- | :--- | :--- | :--- |
-| **Global Rules (전역)** | `~/.gemini/config/rules/*.md` | 내 PC 모든 프로젝트 공통 (Git 제외) | 한국어 응답, 간결한 설명 스타일, 비밀키 노출 금지 등 개인 기본 수칙 |
-| **Project Rules (프로젝트)** | `<루트>/AGENTS.md` · `.agents/rules/*.md` | 현재 저장소 한정 (Git으로 팀 공유) | 정산은 `Decimal` 사용, DB 바인딩 강제, 테스트 파일 임의 수정 금지 |
-| **Directory Rules (하위 폴더)** | `backend/AGENTS.md` · `frontend/AGENTS.md` | 해당 하위 폴더 작업 시에만 자동 활성 | 백엔드 전용 API 예외 규격, 프론트엔드 전용 컴포넌트·스타일 규칙 |
-
-- **`rules/*.md` 상단 활성화 옵션(`trigger`)**: 항상 켜둘 핵심 원칙만 **`trigger: always_on`**으로 두고, 특정 작업에만 필요한 가이드는 **`trigger: model_decision`**(`description` 함께 기재)으로 두면 평소 토큰 소모를 아낄 수 있습니다. (`AGENTS.md` / `GEMINI.md`는 별도 설정 없이 해당 폴더에서 항상 적용됩니다.)
-
-1️⃣ **`/learn`으로 현재 프로젝트 전용 규칙(`.agents/rules/*.md`) 자동 생성**:
-
-```text
-/learn 돈이나 수수료를 계산할 때는 float 대신 Decimal을 쓰고 DB 조회문은 항상 바인딩 방식을 쓴다는 내용을 이 프로젝트 규칙으로 저장해줘.
-```
-
-<details class="file-list-details">
-<summary><strong>📄 생성된 프로젝트 규칙(`.agents/rules/*.md`) vs 전역 규칙(`~/.gemini/config/rules/*.md`) 예시 보기</strong></summary>
-
-```markdown
-# [프로젝트 전용] .agents/rules/payment-safety.md  (Git 커밋 → 팀원 전원 적용)
----
-trigger: always_on
-description: 정산 금액 및 DB 쿼리 안전 수칙
----
-- 금액·수수료 계산에는 float 대신 반드시 Decimal을 사용한다.
-- 모든 SQL 조회는 파라미터 바인딩 방식으로 작성한다.
-
-# [내 PC 전역] ~/.gemini/config/rules/my-style.md  (내 PC의 모든 프로젝트 공통 적용)
----
-trigger: always_on
-description: 개인 공통 응답 및 커밋 규칙
----
-- 설명은 핵심 결론부터 한국어로 간결하게 작성한다.
-- 코드에 API 키나 비밀번호를 직접 적지 않고 환경변수로 읽는다.
-```
-
-</details>
-
-2️⃣ **`/plugin`으로 동료에게 바로 줄 수 있게 묶기**:
-
-```text
-/plugin 방금 저장한 프로젝트 코딩 규칙과 코드 점검 스킬을 묶어서 우리 팀원들에게 바로 공유할 수 있는 플러그인 폴더로 만들어줘.
-```
-
-![Step 3-2 좌측 Customizations 및 플러그인 마켓플레이스 화면](assets/screenshots/customizations_marketplace.png)
-
-3️⃣ **기존 Claude Code 사용자 1:1 전환 매핑**:
-
-| 기존 개념 | Antigravity 대응 | 현장 전환 포인트 |
-| :--- | :--- | :--- |
-| `Slash Commands` | `/grill-me` · `/plan` · `/goal` · `/boost` | 설계 질문부터 자동 테스트 완주·교차검증까지 1줄 호출 |
-| `Global / Project CLAUDE.md` | `~/.gemini/config/rules/*.md` · `AGENTS.md` · `.agents/rules/*.md` | 전역·프로젝트·하위 폴더 계층 그대로 대응 (`Project > Global`) + `/learn` 자동 저장 |
-| `Skills · Hooks · Plugin` | `.agents/skills/` · `.agents/hooks.json` | 검증된 스킬과 안전장치를 폴더 하나로 묶어 팀 공유 |
-| 단일 모델 고정 | `Neon · Hydrogen · Gluon (+ Opus 5.5)` | 주력 설계·구현은 `Neon`, 고속 반복 수정은 `Hydrogen`, 교차 비교는 `Opus 5.5` |
-
----
-
-# 🛡️ Part 4. 보안 Hook · `/btw` · `/learn` · 전역 스킬 저장
+# 🛡️ Part 4. 보안 Hook · 규칙/스킬 자산화 · `/btw` & 전환
 
 ### 🔹 Step 4-1. 보안 Hook 가드레일 (위험 명령어 · `.env` 접근 자동 차단기)
 
@@ -337,9 +277,66 @@ description: 개인 공통 응답 및 커밋 규칙
 
 ---
 
-### 🔹 Step 4-2. 흐름 안 끊는 `/btw` & 대화 규칙 자동 저장 `/learn`
+### 🔹 Step 4-2. 전역 vs 프로젝트 규칙·스킬 통합 (`/learn` · 전역 스킬 · `/plugin`)
 
-> **핵심:** 작업이 한창 도는 중에도 메인 맥락을 흐리지 않고 짧게 물어보는 **`/btw`**, 대화 중 합의한 기준을 다음 세션에도 잊지 않게 규칙 파일로 남기는 **`/learn`**을 함께 쓰면 실무 생산성이 크게 올라갑니다.
+> **핵심:** 매번 같은 주의사항과 작업 절차를 복붙하지 않도록 **내 PC 모든 작업에 공통으로 쓰는 전역(`~/.gemini/config/`)**과 **이 저장소 팀원이 함께 쓰는 프로젝트(`.agents/` · `AGENTS.md`)**를 파일 위치로 깔끔하게 나눕니다. (충돌 시 **`Project > Global`** 우선 적용)
+
+| 구분 | 규칙 (Rules · 항상 지켜야 할 기준) | 스킬 (Skills · `/이름`으로 부르는 절차) | 적용 범위 · 공유 방식 |
+| :--- | :--- | :--- | :--- |
+| **전역 (Global)** | `~/.gemini/config/rules/*.md` | `~/.gemini/config/skills/<이름>/SKILL.md` | **내 PC 모든 프로젝트 공통** (Git 제외 · 개인 단축 수칙/체크리스트) |
+| **프로젝트 (Project)** | `<루트>/AGENTS.md` · `.agents/rules/*.md` | `.agents/skills/<이름>/SKILL.md` | **현재 저장소 한정** (Git 커밋으로 팀원 전원 공유) |
+| **하위 폴더** | `backend/AGENTS.md` · `frontend/AGENTS.md` | — | 해당 하위 폴더 작업 시에만 자동 활성 |
+
+- **`rules/*.md` 상단 옵션(`trigger`)**: 항상 켜둘 핵심 원칙만 **`trigger: always_on`**, 특정 작업에만 필요한 가이드는 **`trigger: model_decision`**(`description` 함께 기재)으로 두면 토큰 소모를 아낄 수 있습니다.
+
+1️⃣ **`/learn` — 대화 중 정한 기준을 프로젝트 규칙(`.agents/rules/*.md`)으로 즉시 저장**:
+
+```text
+/learn 돈이나 수수료를 계산할 때는 float 대신 Decimal을 쓰고 DB 조회문은 항상 바인딩 방식을 쓴다는 내용을 이 프로젝트 규칙으로 저장해줘.
+```
+
+<details class="file-list-details">
+<summary><strong>📄 생성된 프로젝트 규칙(`.agents/rules/*.md`) vs 전역 규칙(`~/.gemini/config/rules/*.md`) 예시 보기</strong></summary>
+
+```markdown
+# [프로젝트 전용] .agents/rules/payment-safety.md  (Git 커밋 → 팀원 전원 적용)
+---
+trigger: always_on
+description: 정산 금액 및 DB 쿼리 안전 수칙
+---
+- 금액·수수료 계산에는 float 대신 반드시 Decimal을 사용한다.
+- 모든 SQL 조회는 파라미터 바인딩 방식으로 작성한다.
+
+# [내 PC 전역] ~/.gemini/config/rules/my-style.md  (내 PC의 모든 프로젝트 공통 적용)
+---
+trigger: always_on
+description: 개인 공통 응답 및 커밋 규칙
+---
+- 설명은 핵심 결론부터 한국어로 간결하게 작성한다.
+- 코드에 API 키나 비밀번호를 직접 적지 않고 환경변수로 읽는다.
+```
+
+</details>
+
+2️⃣ **전역 스킬(`~/.gemini/config/skills/`) — 내 PC 어디서나 `/스킬명`으로 불러 쓰기**:
+
+```text
+내 PC 모든 프로젝트에서 바로 불러 쓸 수 있게, 변경된 코드에서 보안 취약점과 테스트 누락을 표로 점검해주는 전역 스킬(~/.gemini/config/skills/code-check/SKILL.md)을 만들어줘.
+```
+
+3️⃣ **`/plugin` — 규칙과 스킬을 폴더 하나로 묶어 팀원에게 공유**:
+
+```text
+/plugin 방금 저장한 프로젝트 코딩 규칙과 코드 점검 스킬을 묶어서 우리 팀원들에게 바로 공유할 수 있는 플러그인 폴더로 만들어줘.
+```
+
+![Step 4-2 좌측 Customizations 및 플러그인 마켓플레이스 화면](assets/screenshots/customizations_marketplace.png)
+
+---
+
+### 🔹 Step 4-3. 흐름 안 끊는 `/btw` & 기존 Claude Code 1:1 전환 매핑
+
+> **핵심:** 작업이 한창 도는 중에도 메인 맥락을 흐리지 않고 짧게 확인하는 **`/btw`**를 익히고, 기존 Claude Code 사용자가 1:1로 바로 갈아타는 대응표를 확인합니다.
 
 1️⃣ **`/btw` — 현재 작업을 끊지 않고 가볍게 옆 질문 던지기**:
 
@@ -347,28 +344,14 @@ description: 개인 공통 응답 및 커밋 규칙
 /btw 지금 내 작업 폴더에 어떤 파일들이 생겼는지랑 파이썬 버전만 짧게 알려줘.
 ```
 
-2️⃣ **`/learn` — 대화 중 정한 팀 기준을 규칙 파일(`.agents/rules/*.md`)로 즉시 저장**:
+2️⃣ **기존 Claude Code 사용자 1:1 전환 매핑**:
 
-```text
-/learn API 에러 응답은 항상 일관된 JSON 형식으로 내려주고, 테스트 코드는 임의로 수정하지 않는다는 내용을 프로젝트 규칙으로 저장해줘.
-```
-
----
-
-### 🔹 Step 4-3. 전역 스킬(`~/.gemini/config/skills/`) 저장
-
-> **핵심:** 프로젝트마다 똑같은 요청을 반복하지 않도록 **내 PC 모든 프로젝트에서 `/스킬명`으로 바로 불러 쓰는 전역 스킬(`Global Skill`)**을 저장해 둡니다.
-
-| 저장 위치 | 적용 범위 | 추천 용도 |
+| 기존 개념 | Antigravity 대응 | 현장 전환 포인트 |
 | :--- | :--- | :--- |
-| **`~/.gemini/config/skills/<이름>/SKILL.md`** | **내 PC 모든 프로젝트 공통 (Global)** | 코드 리뷰 체크리스트, PR 요약, 테스트 누락 점검 등 개인 단축 워크플로 |
-| **`.agents/skills/<이름>/SKILL.md`** | **현재 저장소 한정 (Project · Git 공유)** | 특정 프로젝트 전용 배포 절차, 팀 공통 점검 가이드 |
-
-1️⃣ **내 PC 어디서나 불러 쓸 수 있는 전역 스킬(`Global Skill`) 말로 시켜 바로 만들기**:
-
-```text
-내 PC 모든 프로젝트에서 바로 불러 쓸 수 있게, 변경된 코드에서 보안 취약점과 테스트 누락을 표로 점검해주는 전역 스킬(~/.gemini/config/skills/code-check/SKILL.md)을 만들어줘.
-```
+| `Slash Commands` | `/grill-me` · `/plan` · `/goal` · `/boost` · `/btw` | 설계 질문부터 자동 테스트 완주·교차검증·곁질문까지 1줄 호출 |
+| `Global / Project CLAUDE.md` | `~/.gemini/config/rules/*.md` · `AGENTS.md` · `.agents/rules/*.md` | 전역·프로젝트·하위 폴더 계층 그대로 대응 (`Project > Global`) + `/learn` 자동 저장 |
+| `Skills · Hooks · Plugin` | `~/.gemini/config/skills/` · `.agents/skills/` · `.agents/hooks.json` | 전역/프로젝트 스킬과 보안 차단기를 폴더 하나로 묶어 팀 공유 |
+| 단일 모델 고정 | `Neon · Hydrogen · Gluon (+ Opus 5.5)` | 주력 설계·구현은 `Neon`, 고속 반복 수정은 `Hydrogen`, 교차 비교는 `Opus 5.5` |
 
 ---
 
