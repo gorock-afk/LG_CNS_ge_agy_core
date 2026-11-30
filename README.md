@@ -9,7 +9,7 @@
 
 | 파트 | 시간 (90분 / 180분) | 핵심 주제 | 현업 실습 시나리오 (첨부파일 불필요) |
 | :--- | :---: | :--- | :--- |
-| **Part 0** | 10분 / 15분 | 환경 세팅 · 샌드박스 제어 · 보안 정책 | 기업 계정 로그인, `Proceed in sandbox` · `accept-edits`, `/btw`, `admin_settings.json` |
+| **Part 0** | 10분 / 15분 | 환경 세팅 · 기업 계정 로그인 | 빈 폴더 `git init` 후 기업 계정 로그인(앱·CLI·VS Code) 및 모델 확인 |
 | **Part 1** | 25분 / 45분 | 설계 질문 ~ 터미널 자율 점검 | 사내 예약 서비스를 `/grill-me` ➔ `/plan` ➔ `/goal` 자동 테스트로 완성 |
 | **Part 2** | 25분 / 50분 | 3종 모델(`Hydrogen · Neon · Opus 5.5`) 비교 | 한 줄 3D 비교 + 선착순 중복 방지 · 서버 호출 꼬임 · 결제 오류 수정 |
 | **Part 3** | 15분 / 35분 | 멀티에이전트 · Global/Project 규칙 | `/boost`, `/teamwork`, 전역(`~/.gemini`) vs 프로젝트(`.md`) 규칙·플러그인 |
@@ -24,7 +24,7 @@ mkdir -p ~/lgcns-agy-lab && cd ~/lgcns-agy-lab && git init
 
 ---
 
-# 💻 Part 0. 환경 세팅 · 무중단 제어 & 엔터프라이즈 거버넌스
+# 💻 Part 0. 환경 세팅 & 기업 계정 로그인
 
 ### 🔹 Step 0-1. 기업 계정 2단계 로그인 (앱 · CLI · VS Code 공통)
 
@@ -35,26 +35,6 @@ mkdir -p ~/lgcns-agy-lab && cd ~/lgcns-agy-lab && git init
 
 2️⃣ 다음 화면에서 파란색 **`Continue with Google Cloud`**를 눌러 인증을 완료하고, 우측 하단 모델 선택창에 **`Gemini 4 Hydrogen` · `Neon` · `Claude Opus 5.5`**가 모두 보이는지 확인합니다. (`Antigravity 앱`, 터미널 `agy` CLI, `VS Code 확장` 모두 동일)
 ![Step 0-1-2 Continue with Google Cloud 클릭](assets/screenshots/agy_login_step2_gcloud.png)
-
----
-
-### 🔹 Step 0-2. 승인 피로도 줄이기 (`Proceed in sandbox` · `accept-edits`) & `/btw` 조향
-
-> **권장 버전 (Windows 패치 반영):** `AGY Desktop 2.32.1+` · `CLI 1.5.7+` · `VS Code 확장 1.13.0+` 이상을 사용합니다.
-
-1️⃣ **`Turbo` 차단 환경에서의 실무 권장 모드 (`Proceed in sandbox` & `Allow/Deny`)**:
-- 기업 보안 정책상 외부 폴더·웹·MCP까지 일괄 허용하는 `Turbo`는 잠겨 있는 것이 표준입니다.
-- 대신 프로젝트 콘솔을 **`Proceed in sandbox`**로 두고(CLI는 `Shift + Tab`으로 **`accept-edits`** 전환), **`admin_settings.json`(MDM)** 또는 로컬 설정으로 안전한 빌드·조회 명령(`pytest`, `git status`, `python3`)은 **`Allow`**, 파괴적 명령(`rm -rf`, `DROP TABLE`) 및 **`.env` 파일 접근은 `Deny`**로 분리하면 보안과 개발 속도를 동시에 잡을 수 있습니다.
-
-2️⃣ **작업 중 끼어들기(`Send Immediately`) & 가벼운 옆 질문(`/btw`)**: 에이전트가 한창 코드를 짜는 중에도 멈추지 않고 조건을 보태거나, 작업 흐름을 어지럽히지 않고 간단한 확인 질문만 던질 수 있습니다.
-
-```text
-/btw 지금 내 PC에 깔린 파이썬 버전이랑 안 쓰는 빈 포트 번호 하나만 짧게 알려줘.
-```
-
-3️⃣ **Enterprise Gateway & MDM 일괄 제어 (`admin_settings.json`)**:
-- **사내 Proxy 연동**: LiteLLM 및 사내 LLM 게이트웨이·중앙 GCP 서비스 계정으로 트래픽과 예산을 한곳에서 관리합니다.
-- **동일 보안 정책**: `admin_settings.json` 배포 하나로 앱 · CLI · VS Code 확장의 허용 모델, 샌드박스 상한, 명령어 `Allow/Deny` 정책을 똑같이 통제합니다.
 
 ---
 
@@ -358,7 +338,7 @@ description: 개인 공통 응답 및 커밋 규칙
 | 구분 | 기업 보안 정책 | 비고 |
 | :--- | :--- | :--- |
 | **개인 로컬 MCP 서버** | **기본 차단 (실습 제외)** | 미검증 로컬 프로세스 실행 및 사내 데이터 유출 방지 |
-| **사내 승인 공용 MCP** | **관리자 화이트리스트 허용** | 콘솔 **`Allowed server configuration`**에 등록된 사내 공식 MCP만 연결 |
+| **사내 승인 공용 MCP** | **사내 화이트리스트 허용** | 사전 검토·승인된 사내 공식 MCP 서버만 안전하게 연결 |
 
 - **확인 메뉴**: 승인된 사내 MCP가 배포된 환경에서는 화면 우측 상단 **`Additional Options (...)` ➔ `MCP Servers`**에서 허용된 서버와 도구 목록을 확인할 수 있습니다.
 
@@ -416,6 +396,6 @@ description: 개인 공통 응답 및 커밋 규칙
 
 | 통제 영역 | 기존 Multi-CLI 분산 운용 | Antigravity 단일 거버넌스 |
 | :--- | :--- | :--- |
-| **실행·명령 통제** | 도구마다 샌드박스·승인·차단 규칙을 따로 설정 | **`admin_settings.json` 1개**로 `Neon · Hydrogen · Opus` 모두 `Proceed in sandbox`, 명령 `Allow/Deny`, `.env` 차단 Hook 동일 강제 |
+| **실행·명령 통제** | 도구마다 실행 권한·차단 규칙을 따로 설정 | **단일 중앙 보안 정책**으로 `Neon · Hydrogen · Opus` 모두 동일한 샌드박스 경계와 `.env`·위험 명령 차단 일괄 적용 |
 | **데이터·과금 경로** | 개인 API 키 혼용, 벤더별 과금·로그 파편화 | 외부 모델 포함 **Vertex AI (ZDR · 학습 미사용) + 사내 Gateway** 단일 경유로 통합 과금 · 통합 감사 로그 유지 |
-| **모델·MCP 범위** | 미검증 모델·로컬 MCP 임의 연결 리스크 | 콘솔에서 **프로젝트별 허용 모델 ON/OFF** 및 **관리자 승인 MCP(`Allowed server configuration`)**만 일괄 허용 |
+| **모델·MCP 범위** | 미검증 모델·로컬 MCP 임의 연결 리스크 | **프로젝트별 허용 모델 통제** 및 **사전 승인된 사내 공용 MCP**만 일괄 허용 |
