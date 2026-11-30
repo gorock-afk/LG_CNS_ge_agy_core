@@ -375,7 +375,7 @@ description: 개인 공통 응답 및 커밋 규칙
 
 > **핵심:** 단순 1M 토큰 단가가 아니라 **과제 1건을 해결하는 데 드는 총비용과 대기시간(실행 속도)**을 함께 비교하면, `Hydrogen · Neon` 혼합 운용의 실무 가성비가 뚜렷하게 나타납니다.
 
-![A-1 Model Eval 비용효율(TCO) 및 실행시간 비교 그래프](assets/screenshots/appendix_a1_tco_speed.png)
+![A-1 Gemini 4 모델별 비용효율(TCO) 및 실행시간 비교 그래프](assets/screenshots/appendix_a1_gemini4_tco_speed.png)
 
 | 운용 전략 | 정확도 · 실행 속도 (검증 기준) | 1M 토큰 단가 (입/출력) | Neon 단독 대비 효과 |
 | :--- | :--- | :---: | :--- |
