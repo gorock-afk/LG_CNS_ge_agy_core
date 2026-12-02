@@ -184,6 +184,8 @@ HTML 파일 하나로 우리 팀 점심 메뉴를 정하는 물리 룰렛 + 사�
 | **Claude Opus 5.5** | **58.1%** (`Max`, `$11.88`/작업) | Text · WebDev 상위권 경합 | **59** (`Max`) | `$4.00 / $20.00` |
 | *(참고) Gemini 4 Carbon* | **61.5%** (`High`, `$8.52`/작업) | Text **#1** (`1,527`) · WebDev **#4** (`1,769`) | **60** (`High`) | `$4.00 / $20.00` |
 
+![Step 2-3 Artificial Analysis Coding Agent Index v2.1 (Antigravity CLI + Gemini 4 Neon 종합 1위 · 작업당 30.5분 · $6.86)](assets/screenshots/aa_coding_agent_index_v2_1.png)
+
 1️⃣ **현장 3초 비교 체크포인트 (3개 대화창 나란히 두고 확인)**:
 - **체감 속도**: 같은 프롬프트를 동시에 보냈을 때 응답 완료 순서(`Hydrogen` ➔ `Neon` ➔ `Opus 5.5`) 확인
 - **1-Shot 완성도**: 추가 수정 없이 한 번에 나온 글의 몰입감 · 장애 대응의 실무 현실성 · 웹앱 동작 퀄리티 비교
